@@ -4,8 +4,8 @@
 TOK=$(cat /root/.gh_token 2>/dev/null)
 if [ -z "$TOK" ]; then echo "$(date '+%F %T') no token, retry later" >> /var/log/cf-sync.log; sleep 60; exit 0; fi
 
-REPO="gos108/proxy"
-FILE="neoheberg.yaml"
+REPO="gos108/neoheberg-node"
+FILE="clash.yaml"
 UUID="0ab7b7d8-bdfc-4ffb-930b-fba408630c90"
 PATHX="/ejmqmuadro"
 PROXY="socks5h://127.0.0.1:40000"
