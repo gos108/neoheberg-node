@@ -6,19 +6,19 @@ ipv6: false
 proxies:
   - name: "NeoHeberg-FR"
     type: vless
-    server: souls-supplement-eleven-velvet.trycloudflare.com
+    server: acceptance-preston-chorus-raw.trycloudflare.com
     port: 443
     uuid: 0ab7b7d8-bdfc-4ffb-930b-fba408630c90
     network: ws
     tls: true
     udp: true
-    servername: souls-supplement-eleven-velvet.trycloudflare.com
+    servername: acceptance-preston-chorus-raw.trycloudflare.com
     client-fingerprint: chrome
     skip-cert-verify: false
     ws-opts:
       path: /ejmqmuadro
       headers:
-        Host: souls-supplement-eleven-velvet.trycloudflare.com
+        Host: acceptance-preston-chorus-raw.trycloudflare.com
 proxy-groups:
   - name: "PROXY"
     type: select
