@@ -47,7 +47,8 @@ MAIL=/tmp/renew_mail.eml
 } > "$MAIL"
 
 CODE=$(curl -s $PROXY --max-time 60 --url "smtps://smtp.qq.com:465" \
-  --user "$AUTH" --mail-from "$FROM" --mail-rcpt "$TO" \
+  --user "$AUTH" --login-options "AUTH=LOGIN" \
+  --mail-from "$FROM" --mail-rcpt "$TO" \
   --upload-file "$MAIL" -o /tmp/smtp_resp.txt -w '%{http_code}')
 
 echo "$(date '+%F %T') expires=$EXP days=$DAYS smtp_code=$CODE" >> "$LOG"
