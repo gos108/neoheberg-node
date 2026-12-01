@@ -1,0 +1,53 @@
+# ============================================================
+# NeoHeberg VPS 代理节点 · FlClash / mihomo 配置
+# 生成时间：2026-12-02 03:10 (GMT+8)
+# 链路：本机 → Cloudflare 边缘(IPv4) → VPS(IPv6) → WARP → 目标网站
+# 导入：FlClash → 配置 → 添加 → 从文件导入 → 选择本文件
+# ============================================================
+
+mixed-port: 7899
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: false
+
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  nameserver:
+    - https://223.5.5.5/dns-query
+    - https://1.12.12.12/dns-query
+  fallback:
+    - https://1.1.1.1/dns-query
+    - https://8.8.8.8/dns-query
+
+proxies:
+  - name: "NeoHeberg-FR"
+    type: vless
+    server: souls-supplement-eleven-velvet.trycloudflare.com
+    port: 443
+    uuid: 0ab7b7d8-bdfc-4ffb-930b-fba408630c90
+    network: ws
+    tls: true
+    udp: true
+    servername: souls-supplement-eleven-velvet.trycloudflare.com
+    client-fingerprint: chrome
+    skip-cert-verify: false
+    ws-opts:
+      path: /ejmqmuadro
+      headers:
+        Host: souls-supplement-eleven-velvet.trycloudflare.com
+
+proxy-groups:
+  - name: "PROXY"
+    type: select
+    proxies:
+      - "NeoHeberg-FR"
+      - DIRECT
+
+rules:
+  - DOMAIN-SUFFIX,cn,DIRECT
+  - GEOIP,CN,DIRECT
+  - MATCH,PROXY
