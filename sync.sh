@@ -48,7 +48,7 @@ EOF
 }
 
 while :; do
-  D=$(journalctl -u cloudflared --no-pager -n 300 2>/dev/null | grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' | tail -1)
+  D=$(journalctl -u cloudflared --no-pager -n 300 2>/dev/null | grep -oE '[a-z0-9-]+\.trycloudflare\.com' | tail -1)
   if [ -n "$D" ] && [ "$D" != "$LAST" ]; then
     LAST="$D"
     B64=$(gen "$D" | base64 -w0)
